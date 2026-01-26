@@ -62,3 +62,12 @@ async def get_current_user_info(
     current_user: Annotated[User, Depends(get_current_user)],
 ) -> User:
     return current_user
+
+
+@router.get("/users", response_model=list[UserResponse])
+async def list_users(
+    current_user: Annotated[User, Depends(get_current_user)],
+    db: Annotated[AsyncSession, Depends(get_db)],
+) -> list[User]:
+    result = await db.execute(select(User))
+    return list(result.scalars().all())
