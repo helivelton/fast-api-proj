@@ -13,5 +13,9 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
+    # Optional: Auto-create admin user on startup
+    ADMIN_EMAIL: str | None = None
+    ADMIN_PASSWORD: str | None = None
+
 
 settings = Settings()
